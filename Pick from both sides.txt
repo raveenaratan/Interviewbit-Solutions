@@ -1,0 +1,19 @@
+int Solution::solve(vector<int> &A, int B) {
+    int n = A.size();
+    int sm = 0;
+
+    // Start by taking the first B elements
+    for (int i = 0; i < B; i++) {
+        sm += A[i];
+    }
+
+    int ans = sm;
+
+    // Now slide the window: remove from front, add from back
+    for (int i = 0; i < B; i++) {
+        sm = sm - A[B - 1 - i] + A[n - 1 - i];
+        ans = max(ans, sm);
+    }
+
+    return ans;
+}
